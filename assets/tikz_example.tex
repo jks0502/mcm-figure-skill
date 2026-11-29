@@ -1,0 +1,14 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, minimum width=22mm, minimum height=8mm},
+  >={Stealth}]
+  \node[box] (prior) {Prior $p(\theta)$};
+  \node[box, right=12mm of prior] (like) {Likelihood $p(y\mid\theta)$};
+  \node[box, right=12mm of like] (post) {Posterior $p(\theta\mid y)$};
+  \draw[->] (prior) -- (like);
+  \draw[->] (like) -- (post);
+\end{tikzpicture}
+\end{document}
